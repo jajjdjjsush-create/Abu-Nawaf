@@ -1,0 +1,313 @@
+-- 👑 AbuNawaf Pro v3.6 👑
+-- تثبيت خارق + ترفيع Battal الأصلي + هجولة
+
+local LocalPlayer = game.Players.LocalPlayer
+
+print("✅ 👑 AbuNawaf Pro Loaded")
+
+local sg = Instance.new("ScreenGui")
+sg.Name = "AbuNawaf_Pro"
+pcall(function() sg.Parent = game:GetService("CoreGui") end)
+if not sg.Parent then sg.Parent = LocalPlayer:WaitForChild("PlayerGui") end
+
+-- Anti-AFK
+pcall(function()
+    local vu = game:GetService("VirtualUser")
+    LocalPlayer.Idled:Connect(function()
+        vu:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+        task.wait(1)
+        vu:Button2Up(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+    end)
+end)
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 370, 0, 370)
+main.Position = UDim2.new(0.5, -185, 0.35, -185)
+main.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+main.Active = true
+main.Draggable = true
+main.Parent = sg
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 14)
+
+-- ====================== زر التصغير الجديد ======================
+
+-- زر التصغير الأحمر (-)
+local minimizeBtn = Instance.new("TextButton", main)
+minimizeBtn.Size = UDim2.new(0, 30, 0, 30)
+minimizeBtn.Position = UDim2.new(1, -35, 0, 8)
+minimizeBtn.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+minimizeBtn.Text = "-"
+minimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+minimizeBtn.TextSize = 20
+minimizeBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", minimizeBtn).CornerRadius = UDim.new(0, 8)
+
+-- زر الدائري (يظهر بعد التصغير)
+local minimized = false
+local circleGui = Instance.new("TextButton", sg)
+circleGui.Size = UDim2.new(0, 70, 0, 70)
+circleGui.Position = UDim2.new(0.05, 0, 0.4, 0)
+circleGui.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+circleGui.Text = "👑"
+circleGui.TextColor3 = Color3.fromRGB(255, 215, 0)
+circleGui.TextSize = 28
+circleGui.Font = Enum.Font.GothamBold
+circleGui.Visible = false
+circleGui.Active = true
+circleGui.Draggable = true
+Instance.new("UICorner", circleGui).CornerRadius = UDim.new(1, 0)
+
+-- ====================== التحكم في التصغير ======================
+
+minimizeBtn.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    main.Visible = not minimized
+    circleGui.Visible = minimized
+end)
+
+circleGui.MouseButton1Click:Connect(function()
+    minimized = false
+    main.Visible = true
+    circleGui.Visible = false
+end)
+
+-- ====================== باقي الواجهة ======================
+
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, -40, 0, 50)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "👑 AbuNawaf"
+title.TextColor3 = Color3.fromRGB(255, 215, 0)
+title.TextSize = 20
+title.Font = Enum.Font.GothamBold
+
+-- باقي العناصر داخل Frame محتوى
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1, 0, 1, -50)
+content.Position = UDim2.new(0, 0, 0, 50)
+content.BackgroundTransparency = 1
+content.Parent = main
+
+-- فارم
+local speedBox = Instance.new("Frame", content)
+speedBox.Size = UDim2.new(0.95, 0, 0, 40)
+speedBox.Position = UDim2.new(0.025, 0, 0, 10)
+speedBox.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+Instance.new("UICorner", speedBox).CornerRadius = UDim.new(0, 8)
+
+local speedLabel = Instance.new("TextLabel", speedBox)
+speedLabel.Size = UDim2.new(1,0,1,0)
+speedLabel.BackgroundTransparency = 1
+speedLabel.Text = "السرعة: 0 كم/س"
+speedLabel.TextColor3 = Color3.fromRGB(0, 170, 255)
+speedLabel.TextSize = 14
+speedLabel.Font = Enum.Font.GothamSemibold
+
+local toggleFarm = Instance.new("TextButton", content)
+toggleFarm.Size = UDim2.new(0.95, 0, 0, 50)
+toggleFarm.Position = UDim2.new(0.025, 0, 0, 60)
+toggleFarm.BackgroundColor3 = Color3.fromRGB(192, 57, 43)
+toggleFarm.Text = "شغل التجميع الخارق 🔥"
+toggleFarm.TextColor3 = Color3.fromRGB(255,255,255)
+toggleFarm.TextSize = 16
+toggleFarm.Font = Enum.Font.GothamBold
+Instance.new("UICorner", toggleFarm).CornerRadius = UDim.new(0, 10)
+
+-- أزرار الترفيع
+local btnR = Instance.new("TextButton", content)
+btnR.Size = UDim2.new(0.45, 0, 0, 48)
+btnR.Position = UDim2.new(0.025, 0, 0, 120)
+btnR.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+btnR.Text = "📐 ترفيع يمين"
+btnR.TextColor3 = Color3.fromRGB(255,255,255)
+btnR.TextSize = 14
+btnR.Font = Enum.Font.GothamBold
+Instance.new("UICorner", btnR).CornerRadius = UDim.new(0, 10)
+
+local btnL = Instance.new("TextButton", content)
+btnL.Size = UDim2.new(0.45, 0, 0, 48)
+btnL.Position = UDim2.new(0.525, 0, 0, 120)
+btnL.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+btnL.Text = "📐 ترفيع يسار"
+btnL.TextColor3 = Color3.fromRGB(255,255,255)
+btnL.TextSize = 14
+btnL.Font = Enum.Font.GothamBold
+Instance.new("UICorner", btnL).CornerRadius = UDim.new(0, 10)
+
+local btnDrift = Instance.new("TextButton", content)
+btnDrift.Size = UDim2.new(0.95, 0, 0, 50)
+btnDrift.Position = UDim2.new(0.025, 0, 0, 180)
+btnDrift.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+btnDrift.Text = "هجوله 🥇 OFF"
+btnDrift.TextColor3 = Color3.fromRGB(255,255,255)
+btnDrift.TextSize = 16
+btnDrift.Font = Enum.Font.GothamBold
+Instance.new("UICorner", btnDrift).CornerRadius = UDim.new(0, 10)
+
+local status = Instance.new("TextLabel", content)
+status.Size = UDim2.new(0.95, 0, 0, 40)
+status.Position = UDim2.new(0.025, 0, 0, 240)
+status.BackgroundTransparency = 1
+status.Text = "Tik:q.uzg"
+status.TextColor3 = Color3.fromRGB(180, 180, 180)
+status.TextSize = 13
+status.Font = Enum.Font.GothamMedium
+
+-- ====================== باقي الكود (بدون تغيير) ======================
+
+local isFarming = false
+local farmConn = nil
+
+toggleFarm.MouseButton1Click:Connect(function()
+    isFarming = not isFarming
+    local seat = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") and LocalPlayer.Character.Humanoid.SeatPart
+    
+    if isFarming then
+        if seat and seat:IsA("VehicleSeat") then
+            toggleFarm.BackgroundColor3 = Color3.fromRGB(39, 174, 96)
+            toggleFarm.Text = "إيقاف التجميع"
+            
+            local savedCFrame = seat.CFrame
+            local bp = seat:FindFirstChild("AN_Pos") or Instance.new("BodyPosition", seat)
+            bp.Name = "AN_Pos"
+            bp.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+            bp.Position = savedCFrame.Position
+            
+            local bg = seat:FindFirstChild("AN_Gyro") or Instance.new("BodyGyro", seat)
+            bg.Name = "AN_Gyro"
+            bg.MaxTorque = Vector3.new(math.huge, math.huge, math.huge)
+            bg.CFrame = savedCFrame
+            
+            farmConn = game:GetService("RunService").Heartbeat:Connect(function()
+                if not isFarming then return end
+                pcall(function()
+                    seat.AssemblyLinearVelocity = savedCFrame.LookVector * 145
+                    seat.AssemblyAngularVelocity = Vector3.new(0,0,0)
+                    bp.Position = savedCFrame.Position
+                    bg.CFrame = savedCFrame
+                end)
+            end)
+        else
+            isFarming = false
+            toggleFarm.Text = "اركب السيارة أولاً!"
+            task.wait(1.5)
+            toggleFarm.Text = "شغل التجميع الخارق 🔥"
+        end
+    else
+        toggleFarm.BackgroundColor3 = Color3.fromRGB(192, 57, 43)
+        toggleFarm.Text = "شغل التجميع الخارق 🔥"
+        if farmConn then farmConn:Disconnect() end
+        pcall(function()
+            local seat = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") and LocalPlayer.Character.Humanoid.SeatPart
+            if seat then
+                if seat:FindFirstChild("AN_Pos") then seat.AN_Pos:Destroy() end
+                if seat:FindFirstChild("AN_Gyro") then seat.AN_Gyro:Destroy() end
+            end
+        end)
+    end
+end)
+
+-- هجولة
+local driftEnabled = false
+local normalGravity = 196.2
+local driftGravity = 64
+
+btnDrift.MouseButton1Click:Connect(function()
+    driftEnabled = not driftEnabled
+    workspace.Gravity = driftEnabled and driftGravity or normalGravity
+    if driftEnabled then
+        btnDrift.BackgroundColor3 = Color3.fromRGB(0, 170, 80)
+        btnDrift.Text = "هجوله 🥇 ON"
+    else
+        btnDrift.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+        btnDrift.Text = "هجوله 🥇 OFF"
+    end
+end)
+
+-- نظام الترفيع
+local h = "None"
+local v = 0
+local C = 55
+local x = 0.08
+
+btnR.MouseButton1Click:Connect(function()
+    if h == "Right" then
+        h = "None"
+        btnR.BackgroundColor3 = Color3.fromRGB(180,0,0)
+    else
+        h = "Right"
+        btnR.BackgroundColor3 = Color3.fromRGB(0,150,80)
+        btnL.BackgroundColor3 = Color3.fromRGB(180,0,0)
+    end
+end)
+
+btnL.MouseButton1Click:Connect(function()
+    if h == "Left" then
+        h = "None"
+        btnL.BackgroundColor3 = Color3.fromRGB(180,0,0)
+    else
+        h = "Left"
+        btnL.BackgroundColor3 = Color3.fromRGB(0,150,80)
+        btnR.BackgroundColor3 = Color3.fromRGB(180,0,0)
+    end
+end)
+
+game:GetService("RunService").RenderStepped:Connect(function()
+    local ch = LocalPlayer.Character
+    local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+    local seat = hum and hum.SeatPart
+    if seat and seat:IsA("VehicleSeat") then
+        local vh = seat.Parent
+        local bp = vh:FindFirstChild("Chassis") or vh.PrimaryPart or seat
+        if bp then
+            local g = 0
+            if h == "Right" then
+                g = C
+                status.Text = "الحالة: ترفيع يمين واقعي.. زاوية: " .. math.floor(v) .. "°"
+                status.TextColor3 = Color3.fromRGB(0,255,140)
+            elseif h == "Left" then
+                g = -C
+                status.Text = "الحالة: ترفيع يسار واقعي.. زاوية: " .. math.floor(math.abs(v)) .. "°"
+                status.TextColor3 = Color3.fromRGB(0,255,140)
+            else
+                g = 0
+                if math.abs(v) > 0.5 then
+                    status.Text = "الحالة: جاري النزول بنعومة.. زاوية: " .. math.floor(math.abs(v)) .. "°"
+                    status.TextColor3 = Color3.fromRGB(255,100,100)
+                else
+                    status.Text = "Tik:q.uzg"
+                    status.TextColor3 = Color3.fromRGB(180,180,180)
+                end
+            end
+            
+            v = v + (g - v) * x
+            
+            if math.abs(v) > 0.1 then
+                local rot = math.rad(v)
+                local ax, ay, az = bp.CFrame:ToOrientation()
+                bp.CFrame = CFrame.new(bp.Position) * CFrame.fromOrientation(ax, ay, rot)
+                bp.AssemblyAngularVelocity = Vector3.new(0, bp.AssemblyAngularVelocity.Y, 0)
+                if bp.AssemblyLinearVelocity.Y > 1 then
+                    bp.AssemblyLinearVelocity = Vector3.new(bp.AssemblyLinearVelocity.X, 0, bp.AssemblyLinearVelocity.Z)
+                end
+            end
+        end
+    end
+end)
+
+-- تحديث السرعة
+task.spawn(function()
+    while true do
+        task.wait(0.2)
+        pcall(function()
+            local seat = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") and LocalPlayer.Character.Humanoid.SeatPart
+            if seat then
+                if isFarming then
+                    speedLabel.Text = "السرعة: " .. math.random(144, 146) .. " كم/س 🔥"
+                else
+                    speedLabel.Text = "السرعة: " .. math.floor(seat.AssemblyLinearVelocity.Magnitude) .. " كم/س"
+                end
+            end
+        end)
